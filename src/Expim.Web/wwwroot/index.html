@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPIM: управленческая аналитика</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>EXPIM <span>Управленческая аналитика</span></h1>
+  <div class="actions">
+    <button id="sync">Загрузить с площадок</button>
+    <button id="addReceipt">+ Поступление</button>
+    <button id="addSale" class="primary">+ Продажа</button>
+  </div>
+</header>
+
+<main>
+  <section class="filters" aria-label="Период">
+    <div id="presets" class="presets">
+      <button data-preset="all">Всё время</button>
+      <button data-preset="yesterday">Вчера</button>
+      <button data-preset="week">7 дней</button>
+      <button data-preset="month">Этот месяц</button>
+    </div>
+    <label>с <input type="date" id="from"></label>
+    <label>по <input type="date" id="to"></label>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+  <p id="summary" class="summary" aria-live="polite"></p>
+  <section id="kpis" class="kpis" aria-label="Главные показатели"></section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Куда уходит выручка</h2>
+      <p class="hint">Нажмите на строку, чтобы увидеть операции</p>
+      <div id="breakdown"></div>
+    </section>
+    <section class="card">
+      <h2>Деньги в товарных остатках</h2>
+      <p class="hint" id="stockHint"></p>
+      <div id="stock"></div>
+    </section>
+  </div>
+
+  <section class="card"><h2>Прибыль по товарам</h2><div id="products"></div></section>
+  <section class="card"><h2>Прибыль по площадкам</h2><div id="marketplaces"></div></section>
+  <section class="card"><h2>Продажи</h2><p class="hint">Нажмите «Расчёт», чтобы увидеть партии FIFO</p><div id="sales"></div></section>
+  <section class="card"><h2>Поступления</h2><div id="receipts"></div></section>
+
+  <footer><span id="mode"></span> <button id="reset" class="link" hidden>Вернуть исходные данные</button></footer>
+</main>
+
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="dialog-head"><h2 id="detailTitle"></h2><button class="close" aria-label="Закрыть">✕</button></div>
+  <div id="detailBody"></div>
+</dialog>
+
+<dialog id="receiptDialog" aria-labelledby="receiptTitle">
+  <div class="dialog-head"><h2 id="receiptTitle">Новое поступление</h2><button class="close" aria-label="Закрыть">✕</button></div>
+  <form id="receiptForm">
+    <label>Дата <input type="date" name="date" required></label>
+    <label>Товар <input name="product" list="productList" required maxlength="100" autocomplete="off" placeholder="Выберите или введите новый"></label>
+    <label>Количество, шт. <input type="number" name="quantity" min="1" step="1" required></label>
+    <label>Цена закупки за шт., ₽ <input type="number" name="unitCost" min="0" step="0.01" required></label>
+    <p class="error" role="alert" hidden></p>
+    <button class="primary">Сохранить</button>
+  </form>
+  <datalist id="productList"></datalist>
+</dialog>
+
+<dialog id="saleDialog" aria-labelledby="saleTitle">
+  <div class="dialog-head"><h2 id="saleTitle">Новая продажа</h2><button class="close" aria-label="Закрыть">✕</button></div>
+  <form id="saleForm">
+    <label>Дата <input type="date" name="date" required></label>
+    <label>Площадка <select name="marketplace"><option>Ozon</option><option>Wildberries</option></select></label>
+    <label>Товар <select name="product" id="productSelect" required></select></label>
+    <label>Количество, шт. <input type="number" name="quantity" min="1" step="1" required></label>
+    <label>Цена за шт., ₽ <input type="number" name="unitPrice" min="0" step="0.01" required></label>
+    <fieldset>
+      <legend>Расходы на всю продажу, ₽</legend>
+      <label>Комиссия <input type="number" name="commission" min="0" step="0.01" value="0" required></label>
+      <label>Логистика <input type="number" name="logistics" min="0" step="0.01" value="0" required></label>
+      <label>Реклама <input type="number" name="ads" min="0" step="0.01" value="0" required></label>
+    </fieldset>
+    <p class="error" role="alert" hidden></p>
+    <button class="primary">Сохранить</button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

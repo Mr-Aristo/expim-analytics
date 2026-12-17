@@ -1,0 +1,7 @@
+services:
+  expim:
+    build: .
+    ports: ["127.0.0.1:5080:8080"]
+    volumes: ["expim-data:/data"]
+volumes:
+  expim-data:

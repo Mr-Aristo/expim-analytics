@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Expim.Web/Expim.Web.csproj" />
+  <Project Path="tests/Expim.Tests/Expim.Tests.csproj" />
+</Solution>
